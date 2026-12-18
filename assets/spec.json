@@ -404,5 +404,67 @@
    "labelAr": "الإعدادات",
    "icon": "settings"
   }
+ ],
+ "examples": [
+  {
+   "id": "1",
+   "student": "Layla Nasser",
+   "course": "Biology 8B",
+   "assignment": "Quiz 3",
+   "category": "quiz",
+   "score": 18,
+   "outOf": 20,
+   "weight": 30,
+   "date": "2026-12-10",
+   "graded": true
+  },
+  {
+   "id": "2",
+   "student": "Layla Nasser",
+   "course": "Biology 8B",
+   "assignment": "Lab report",
+   "category": "project",
+   "score": 42,
+   "outOf": 50,
+   "weight": 20,
+   "date": "2026-12-12",
+   "graded": true
+  },
+  {
+   "id": "3",
+   "student": "Layla Nasser",
+   "course": "Biology 8B",
+   "assignment": "Midterm",
+   "category": "exam",
+   "score": 78,
+   "outOf": 100,
+   "weight": 50,
+   "date": "2026-12-15",
+   "graded": true
+  },
+  {
+   "id": "4",
+   "student": "Omar Khalid",
+   "course": "Biology 8B",
+   "assignment": "Quiz 3",
+   "category": "quiz",
+   "score": 14,
+   "outOf": 20,
+   "weight": 30,
+   "date": "2026-12-10",
+   "graded": true
+  },
+  {
+   "id": "5",
+   "student": "Omar Khalid",
+   "course": "Biology 8B",
+   "assignment": "Midterm",
+   "category": "exam",
+   "score": 61,
+   "outOf": 100,
+   "weight": 50,
+   "date": "2026-12-15",
+   "graded": true
+  }
  ]
 }
