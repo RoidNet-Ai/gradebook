@@ -1,0 +1,408 @@
+{
+ "id": "gradebook",
+ "package": "com.roidnet.gradebook",
+ "nameEn": "Gradebook: Teacher Grades",
+ "nameAr": "دفتر الدرجات للمعلم",
+ "shortNameEn": "Gradebook",
+ "taglineEn": "Students, assignments and weighted grades, offline",
+ "taglineAr": "الطلاب والواجبات والدرجات الموزونة، دون إنترنت",
+ "descriptionEn": "A teacher's gradebook: students, assignments, scores and weights, with a weighted average per student, a class average, and a CSV or PDF you can hand in. Offline, no account, Arabic and English.",
+ "readmeEn": "Records a score against a student and an assignment, weights each assignment by category, and turns the records into a per-student weighted average, a class average and an export. Built for the teacher with five classes and a spreadsheet, not for a school district: no student accounts, no server, no analytics.",
+ "motif": "grid",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#F6F3EA",
+  "ink": "#16181D",
+  "primary": "#1F4E79",
+  "accent": "#C98A2B"
+ },
+ "record": {
+  "oneEn": "Grade",
+  "oneAr": "درجة",
+  "manyEn": "Grades",
+  "manyAr": "درجات",
+  "titleField": "student",
+  "amountField": "score",
+  "dateField": "date",
+  "groupField": "course",
+  "doneField": "graded"
+ },
+ "fields": [
+  {
+   "id": "student",
+   "type": "text",
+   "labelEn": "Student",
+   "labelAr": "الطالب",
+   "required": true,
+   "hintEn": "Name as it appears on the register",
+   "hintAr": "الاسم كما في السجل"
+  },
+  {
+   "id": "course",
+   "type": "text",
+   "labelEn": "Class",
+   "labelAr": "الصف",
+   "required": true,
+   "hintEn": "Grade 8B, Physics 101",
+   "hintAr": "الصف الثامن ب، فيزياء ١٠١"
+  },
+  {
+   "id": "assignment",
+   "type": "text",
+   "labelEn": "Assignment",
+   "labelAr": "الواجب",
+   "hintEn": "Quiz 3, lab report",
+   "hintAr": "اختبار ٣، تقرير مختبر"
+  },
+  {
+   "id": "category",
+   "type": "choice",
+   "labelEn": "Category",
+   "labelAr": "الفئة",
+   "options": [
+    {
+     "id": "homework",
+     "en": "Homework",
+     "ar": "واجب"
+    },
+    {
+     "id": "quiz",
+     "en": "Quiz",
+     "ar": "اختبار قصير"
+    },
+    {
+     "id": "exam",
+     "en": "Exam",
+     "ar": "امتحان"
+    },
+    {
+     "id": "project",
+     "en": "Project",
+     "ar": "مشروع"
+    }
+   ]
+  },
+  {
+   "id": "score",
+   "type": "number",
+   "labelEn": "Score",
+   "labelAr": "الدرجة",
+   "required": true,
+   "hintEn": "Marks earned",
+   "hintAr": "العلامات المحصلة"
+  },
+  {
+   "id": "outOf",
+   "type": "number",
+   "labelEn": "Out of",
+   "labelAr": "من أصل",
+   "required": true,
+   "hintEn": "Total marks",
+   "hintAr": "العلامة الكاملة"
+  },
+  {
+   "id": "weight",
+   "type": "number",
+   "labelEn": "Weight %",
+   "labelAr": "الوزن %",
+   "hintEn": "Share of the final grade",
+   "hintAr": "حصة الدرجة النهائية"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date",
+   "labelAr": "التاريخ"
+  },
+  {
+   "id": "graded",
+   "type": "bool",
+   "labelEn": "Graded",
+   "labelAr": "مصححة",
+   "hintEn": "Marks entered and checked",
+   "hintAr": "أُدخلت العلامات ورُوجعت"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Note",
+   "labelAr": "ملاحظة",
+   "hintEn": "What to tell the student",
+   "hintAr": "ما تقوله للطالب"
+  }
+ ],
+ "tools": [
+  {
+   "id": "pct",
+   "titleEn": "Score as a percentage",
+   "titleAr": "الدرجة كنسبة مئوية",
+   "bodyEn": "Marks earned out of the total, as a percentage.",
+   "bodyAr": "العلامات المحصلة من المجموع، كنسبة مئوية.",
+   "inputs": [
+    {
+     "id": "score",
+     "labelEn": "Score",
+     "labelAr": "الدرجة",
+     "type": "number"
+    },
+    {
+     "id": "outOf",
+     "labelEn": "Out of",
+     "labelAr": "من أصل",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Percentage",
+   "resultLabelAr": "النسبة",
+   "unit": "number",
+   "noteEn": "Round only at the end, never per assignment.",
+   "noteAr": "قرّب في النهاية فقط، لا لكل واجب."
+  },
+  {
+   "id": "weighted",
+   "titleEn": "Weighted points",
+   "titleAr": "النقاط الموزونة",
+   "bodyEn": "A score multiplied by the weight it carries in the final grade.",
+   "bodyAr": "الدرجة مضروبة في وزنها من الدرجة النهائية.",
+   "inputs": [
+    {
+     "id": "score",
+     "labelEn": "Score",
+     "labelAr": "الدرجة",
+     "type": "number"
+    },
+    {
+     "id": "weight",
+     "labelEn": "Weight %",
+     "labelAr": "الوزن %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Weighted points",
+   "resultLabelAr": "النقاط الموزونة",
+   "unit": "number",
+   "noteEn": "Add these up, then divide by 100 for the final percentage.",
+   "noteAr": "اجمعها ثم اقسم على ١٠٠ لتحصل على النسبة النهائية."
+  },
+  {
+   "id": "classavg",
+   "titleEn": "Class average",
+   "titleAr": "متوسط الصف",
+   "bodyEn": "The total of the marks divided by the number of students.",
+   "bodyAr": "مجموع العلامات مقسوماً على عدد الطلاب.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Total of marks",
+     "labelAr": "مجموع العلامات",
+     "type": "number"
+    },
+    {
+     "id": "students",
+     "labelEn": "Students",
+     "labelAr": "عدد الطلاب",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Average",
+   "resultLabelAr": "المتوسط",
+   "unit": "number",
+   "noteEn": "A class average hides the spread; read the lowest marks too.",
+   "noteAr": "المتوسط يخفي التباين؛ اقرأ أدنى العلامات أيضاً."
+  },
+  {
+   "id": "gpa",
+   "titleEn": "GPA points",
+   "titleAr": "نقاط المعدل",
+   "bodyEn": "A percentage turned into grade points on a 4.0 scale by the factor your school uses.",
+   "bodyAr": "تحويل النسبة إلى نقاط على مقياس ٤.٠ بالمعامل الذي تستخدمه مدرستك.",
+   "inputs": [
+    {
+     "id": "pct",
+     "labelEn": "Percentage",
+     "labelAr": "النسبة",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "factor": 0.04,
+   "resultLabelEn": "Grade points",
+   "resultLabelAr": "نقاط المعدل",
+   "unit": "number",
+   "noteEn": "4.0 scale only. Schools differ; use your own conversion table when it does.",
+   "noteAr": "لمقياس ٤.٠ فقط. تختلف المدارس؛ استخدم جدول التحويل المعتمد لديك إن اختلف."
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "weights",
+    "titleEn": "Weights that add up",
+    "titleAr": "أوزان مجموعها صحيح",
+    "subtitleEn": "The arithmetic a gradebook must get right",
+    "subtitleAr": "الحساب الذي يجب أن يصح في دفتر الدرجات",
+    "items": [
+     {
+      "id": "sum100",
+      "titleEn": "Weights must total 100",
+      "titleAr": "يجب أن يكون مجموع الأوزان ١٠٠",
+      "bodyEn": "If homework is 20%, quizzes 30% and exams 50%, the three add to 100 and the final grade is the weighted sum divided by 100. When the weights add to 90 or 110, every student's grade is quietly wrong by that margin.",
+      "bodyAr": "إذا كان الواجب ٢٠٪ والاختبارات القصيرة ٣٠٪ والامتحانات ٥٠٪ فمجموعها ١٠٠، والدرجة النهائية هي مجموع النقاط الموزونة مقسوماً على ١٠٠. وإذا كان المجموع ٩٠ أو ١١٠ فدرجة كل طالب خاطئة بهذا الفارق دون أن يلاحظ أحد.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "List every category and its weight",
+        "ar": "اكتب كل فئة ووزنها"
+       },
+       {
+        "id": "t2",
+        "en": "Check the weights add to exactly 100",
+        "ar": "تأكد أن الأوزان تساوي ١٠٠ تماماً"
+       }
+      ]
+     },
+     {
+      "id": "drop",
+      "titleEn": "Dropping the lowest quiz",
+      "titleAr": "حذف أدنى اختبار",
+      "bodyEn": "Dropping the lowest quiz is fair only if it is announced at the start and applied the same way to everyone. Recompute the category average without that score, then weight the category as usual.",
+      "bodyAr": "حذف أدنى اختبار عادل فقط إذا أُعلن من البداية وطُبّق على الجميع بنفس الطريقة. أعد حساب متوسط الفئة دون تلك الدرجة، ثم وزّن الفئة كالمعتاد.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write the rule in the syllabus",
+        "ar": "اكتب القاعدة في خطة المقرر"
+       },
+       {
+        "id": "t2",
+        "en": "Apply it to the whole class",
+        "ar": "طبقها على الصف كله"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "titleEn": "Late work and zeroes",
+      "titleAr": "العمل المتأخر والأصفار",
+      "bodyEn": "A zero is a grade, not an absence of one: it pulls the average down with the weight of a real assignment. If late work loses 10% a day, record the reduced score and the date, so a parent meeting has a record rather than a memory.",
+      "bodyAr": "الصفر درجة وليس غياب درجة: يخفض المتوسط بوزن واجب حقيقي. وإذا كان التأخير يخسر ١٠٪ يومياً فسجّل الدرجة المخفضة والتاريخ، ليكون اجتماع أولياء الأمور أمام سجل لا أمام ذاكرة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Record the date of every late mark",
+        "ar": "سجّل تاريخ كل درجة متأخرة"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rounding",
+    "titleEn": "Rounding and reporting",
+    "titleAr": "التقريب والإبلاغ",
+    "subtitleEn": "Where a gradebook changes a student's outcome",
+    "subtitleAr": "حيث يغيّر دفتر الدرجات مصير طالب",
+    "items": [
+     {
+      "id": "midpoint",
+      "titleEn": "Round once, at the end",
+      "titleAr": "قرّب مرة واحدة في النهاية",
+      "bodyEn": "Rounding each assignment to a whole number and then averaging moves a grade by up to a point. Keep the decimals in the records and round only the reported grade.",
+      "bodyAr": "تقريب كل واجب إلى عدد صحيح ثم حساب المتوسط يحرك الدرجة نحو نقطة كاملة. احفظ الكسور في السجلات وقرّب الدرجة المعلنة فقط.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Keep two decimals in the records",
+        "ar": "احفظ خانتين عشريتين في السجلات"
+       }
+      ]
+     },
+     {
+      "id": "borderline",
+      "titleEn": "The borderline student",
+      "titleAr": "الطالب على الحد",
+      "bodyEn": "A student at 59.4 is not a 59 by accident of rounding; decide the policy before the term and write it down. Whatever the policy, the same arithmetic must apply to every student in the class.",
+      "bodyAr": "طالب بدرجة ٥٩٫٤ ليس ٥٩ بسبب التقريب؛ قرّر السياسة قبل الفصل واكتبها. وأياً كانت السياسة فيجب أن ينطبق الحساب نفسه على كل طالب في الصف.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write the borderline rule in the syllabus",
+        "ar": "اكتب قاعدة الحد في خطة المقرر"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "privacy",
+    "titleEn": "Student data on one device",
+    "titleAr": "بيانات الطلاب على جهاز واحد",
+    "subtitleEn": "What this app does and does not do",
+    "subtitleAr": "ما يفعله هذا التطبيق وما لا يفعله",
+    "items": [
+     {
+      "id": "local",
+      "titleEn": "Everything stays on the phone",
+      "titleAr": "كل شيء يبقى على الهاتف",
+      "bodyEn": "Records are stored on this device only. There is no account, no sync and no server, so the export is your backup: take a CSV or PDF at the end of each week and keep it where your school keeps records.",
+      "bodyAr": "تُحفظ السجلات على هذا الجهاز فقط. لا حساب ولا مزامنة ولا خادم، لذا التصدير هو نسختك الاحتياطية: خذ CSV أو PDF كل أسبوع واحفظه حيث تحفظ مدرستك سجلاتها.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export at the end of every week",
+        "ar": "صدّر في نهاية كل أسبوع"
+       }
+      ]
+     },
+     {
+      "id": "names",
+      "titleEn": "Names, not student accounts",
+      "titleAr": "أسماء لا حسابات للطلاب",
+      "bodyEn": "Type the name you use on the register. Do not put national ID numbers, health notes or anything you would not want on a lost phone into a free-text field.",
+      "bodyAr": "اكتب الاسم الذي تستخدمه في السجل. لا تضع أرقام هوية أو ملاحظات صحية أو أي شيء لا تريد ظهوره إن فُقد الهاتف في حقل نصي.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Keep identifiers out of notes",
+        "ar": "أبقِ المعرّفات خارج الملاحظات"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signature": "reportcard",
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Grades",
+   "labelAr": "الدرجات",
+   "icon": "grades"
+  },
+  {
+   "id": "records",
+   "labelEn": "Students",
+   "labelAr": "الطلاب",
+   "icon": "people"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Tools",
+   "labelAr": "الأدوات",
+   "icon": "tools"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ]
+}
