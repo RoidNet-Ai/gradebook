@@ -242,8 +242,8 @@
    "id": "needed",
    "titleEn": "What is still needed",
    "titleAr": "ما المطلوب بعد",
-   "bodyEn": "The average the rest of the term has to hit to reach a target grade, from what is already banked.",
-   "bodyAr": "المعدل الذي يجب أن يبلغه بقية الفصل للوصول إلى درجة مستهدفة، انطلاقاً من المحصّل.",
+   "bodyEn": "The average still needed to reach your target grade.",
+   "bodyAr": "المعدل المطلوب للوصول إلى درجتك المستهدفة.",
    "inputs": [
     {
      "id": "current",
