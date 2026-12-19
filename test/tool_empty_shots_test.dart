@@ -11,6 +11,7 @@ import 'package:gradebook/core/theme.dart';
 import 'package:gradebook/data/store.dart';
 import 'package:gradebook/ui/settings_page.dart';
 import 'package:gradebook/ui/tools_page.dart';
+import 'package:gradebook/ui/record_editor.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -106,6 +107,10 @@ void _size(WidgetTester tester) {
 
 Future<void> _shell(WidgetTester tester, AppController controller) async {
   await tester.pumpWidget(RoidApp(controller: controller));
+  // Two pumps: the first frame starts any animated appearance (an error line,
+  // a fade) and the second lands it. A single pump captures the frame where the
+  // new thing is present in the tree but still transparent, which is how a
+  // reserved-but-blank error line was mistaken for a defect.
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
 }
@@ -137,7 +142,6 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-
 void main() {
   setUpAll(() async {
     await _loadFonts();
@@ -147,7 +151,7 @@ void main() {
     debugDisableShadows = false;
     final controller = await _boot();
     _size(tester);
-    final tool = controller.spec.tools.firstWhere((t) => t.id == 'needed');
+    final tool = controller.spec.tools.first;
     await _page(tester, controller, ToolPage(tool: tool));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));

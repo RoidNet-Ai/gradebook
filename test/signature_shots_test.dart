@@ -11,6 +11,7 @@ import 'package:gradebook/core/theme.dart';
 import 'package:gradebook/data/store.dart';
 import 'package:gradebook/ui/settings_page.dart';
 import 'package:gradebook/ui/tools_page.dart';
+import 'package:gradebook/ui/record_editor.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
