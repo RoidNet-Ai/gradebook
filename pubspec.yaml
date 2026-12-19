@@ -1,5 +1,5 @@
 name: gradebook
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "A teacher's gradebook: students, assignments, scores and weights, with a weighted average per student, a class average, and a CSV or PDF you can hand in."
 publish_to: 'none'
 version: 1.0.0+1
 
