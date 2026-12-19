@@ -1,0 +1,87 @@
+# Store copy: Gradebook: Teacher Grades
+
+The listing text for this app, English and Arabic side by side. Paste each block
+as it stands; nothing here is a translation of a block that will be rewritten.
+
+## Google Play
+
+### Title (limit 30)
+
+    EN  Gradebook: Teacher Grades
+    AR  دفتر الدرجات للمعلم
+
+### Short description (limit 80)
+
+    EN  Students, assignments and weighted grades, offline.
+    AR  الطلاب والواجبات والدرجات الموزونة، دون إنترنت.
+
+### Full description (limit 4000)
+
+English:
+
+Gradebook records a score against a student and an assignment, weights each assignment by category, and turns the records into the numbers a teacher has to report.
+
+Each student gets a weighted average and the class gets its own, with the arithmetic visible, so a mark that is questioned can be shown rather than defended from memory. Export the gradebook as CSV or a PDF you can hand in.
+
+No student accounts, no server, no analytics.
+
+- Students, assignments, categories and weights
+- A weighted average per student and a class average
+- What a student needs on the next assignment to reach a target
+- CSV and PDF export
+- Arabic and English, offline
+
+Free for up to 20 students. One purchase removes the ads and lifts that limit.
+
+Arabic:
+
+يسجّل دفتر الدرجات درجة مقابل طالب وواجب، ويوزن كل واجب بفئته، ويحوّل السجلات إلى الأرقام التي يلزم على المعلم الإبلاغ عنها.
+
+ولكل طالب متوسط موزون، وللصف متوسط خاص به، والحساب ظاهر، فتُعرض الدرجة إذا سُئل عنها بدل أن تُدافَع من الذاكرة. صدّر الدفتر CSV أو PDF يمكن تسليمه.
+
+لا حسابات طلاب، ولا خادم، ولا تحليلات.
+
+- الطلاب والواجبات والفئات والأوزان
+- متوسط موزون لكل طالب ومتوسط للصف
+- ما يحتاجه الطالب في الواجب القادم للوصول إلى هدف
+- تصدير CSV وPDF
+- العربية والإنجليزية، دون إنترنت
+
+مجاني حتى 20 طالباً. عملية شراء واحدة تزيل الإعلانات وترفع هذا الحد.
+
+## App Store
+
+### Name (limit 30)
+
+    EN  Gradebook: Teacher Grades
+    AR  دفتر الدرجات للمعلم
+
+### Subtitle (limit 30)
+
+    EN  Weighted grades per student
+    AR  درجات موزونة لكل طالب
+
+### Keywords (limit 100 characters, comma separated, no spaces after commas)
+
+    EN  gradebook,teacher grades,weighted average,class average,assignments,students,offline
+    AR  دفتر الدرجات,درجات المعلم,متوسط موزون,متوسط الصف,واجبات,طلاب,دون إنترنت
+
+### Description
+
+The App Store description is the Google Play full description above, in the same
+two blocks. No separate text is kept, so the two stores cannot drift.
+
+## Declarations on the store page
+
+- Contains ads: yes, a banner. It is non-personalised only, and the app requests
+  no tracking permission, so the page states no tracking and no ATT prompt.
+- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
+  the ads and lifts the free limit of 20 students.
+- No account, no sign-in, no server, no analytics. Works offline.
+
+## What this copy does not claim
+
+- No sync, no cloud backup, no sharing between devices.
+- No social features, no classes, no student accounts.
+- No feature the app does not have. If a feature is added, this file changes in
+  the same commit as the code.
