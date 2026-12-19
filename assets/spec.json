@@ -784,5 +784,15 @@
    "date": "@today",
    "graded": true
   }
- ]
+ ],
+ "strings": {
+  "en": {
+   "exportTitle": "Export the grades",
+   "exportBody": "One file with every student, assignment and weighted total. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "تصدير الدرجات",
+   "exportBody": "ملف واحد فيه كل طالب وواجب والمجموع الموزون. CSV يفتح في جدول، وPDF هو ما تطبعه."
+  }
+ }
 }
