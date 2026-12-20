@@ -76,9 +76,9 @@
     {
      "id": "zero",
      "titleEn": "A zero is not the same as a missing",
-     "titleAr": "الصفر ليس الغياب",
+     "titleAr": "الصفر ليس العمل المفقود",
      "bodyEn": "A zero says the work was worth nothing; a missing says it has not arrived. In a weighted book the difference decides whether a student can recover, so mark it missing, keep the weight open, and let the zero land when the deadline really passes.",
-     "bodyAr": "الصفر يقول إن العمل لا قيمة له، والغياب يقول إنه لم يصل. وفي دفتر موزون يقرر الفرق هل يستطيع الطالب التعافي، فسجّله غائباً وأبقِ الوزن مفتوحاً ودع الصفر ينزل عند انقضاء المهلة فعلاً.",
+     "bodyAr": "الصفر يقول إن العمل لا قيمة له، والغياب يقول إنه لم يصل. وفي دفتر موزون يحدد الفرق ما إذا كان الطالب يستطيع التعافي، فسجّله غائباً وأبقِ الوزن مفتوحاً ودع الصفر ينزل عند انقضاء المهلة فعلاً.",
      "tasks": [
       {
        "id": "t1",
@@ -101,7 +101,7 @@
      "titleEn": "Round once, at the end",
      "titleAr": "قرّب مرة واحدة في النهاية",
      "bodyEn": "Rounding each assignment to a whole number and then averaging moves a grade by up to a point. Keep the decimals in the records and round only the reported grade.",
-     "bodyAr": "تقريب كل واجب إلى عدد صحيح ثم حساب المتوسط يحرك الدرجة نحو نقطة كاملة. احفظ الكسور في السجلات وقرّب الدرجة المعلنة فقط.",
+     "bodyAr": "تقريب كل واجب إلى عدد صحيح ثم حساب المتوسط يحرك الدرجة بما يصل إلى نقطة كاملة. احفظ الكسور في السجلات وقرّب الدرجة المعلنة فقط.",
      "tasks": [
       {
        "id": "t1",
@@ -194,7 +194,7 @@
      "titleEn": "A backup you can restore",
      "titleAr": "نسخة احتياطية قابلة للاستعادة",
      "bodyEn": "A gradebook that exists on one phone is one dropped phone from a term of lost marks. Export the book on a schedule you can remember, keep the file somewhere that is not the same device, and check once that you can open it.",
-     "bodyAr": "دفتر الدرجات على هاتف واحد يبعد عن ضياع فصل كامل هاتفاً يسقط. صدّر الدفتر بجدول تتذكره، واحفظ الملف خارج الجهاز نفسه، وتأكد مرة أنك تستطيع فتحه.",
+     "bodyAr": "دفتر درجات على هاتف واحد يفصله عن ضياع فصل كامل هاتفٌ يسقط. صدّر الدفتر بجدول تتذكره، واحفظ الملف خارج الجهاز نفسه، وتأكد مرة أنك تستطيع فتحه.",
      "tasks": [
       {
        "id": "t1",
